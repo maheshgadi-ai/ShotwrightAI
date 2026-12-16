@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "job": "examples/grocery-sample/job.yaml",
+    "job_name": "grocery-sample",
+    "rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "arms": [
+      "image",
+      "card",
+      "none"
+    ],
+    "repeats": 1,
+    "profile": "budget"
+  },
+  "arms": {
+    "image": {
+      "images": 12,
+      "code_passed": 3,
+      "background_failed": 0,
+      "margin_failed": 6,
+      "passed_all": 3,
+      "inspected": 12,
+      "extra_objects": 0,
+      "extra_object_rows": [],
+      "style_match_failed": 0,
+      "leaks_labelled": 0,
+      "leaks": 0,
+      "cost_usd": 0.801719
+    },
+    "card": {
+      "images": 12,
+      "code_passed": 0,
+      "background_failed": 0,
+      "margin_failed": 9,
+      "passed_all": 0,
+      "inspected": 12,
+      "extra_objects": 0,
+      "extra_object_rows": [],
+      "style_match_failed": 0,
+      "leaks_labelled": 0,
+      "leaks": 0,
+      "cost_usd": 0.713275
+    },
+    "none": {
+      "images": 12,
+      "code_passed": 1,
+      "background_failed": 0,
+      "margin_failed": 10,
+      "passed_all": 1,
+      "inspected": 12,
+      "extra_objects": 0,
+      "extra_object_rows": [],
+      "style_match_failed": 0,
+      "leaks_labelled": 0,
+      "leaks": 0,
+      "cost_usd": 0.7022850000000002
+    }
+  },
+  "judge": [
+    {
+      "question": "consistency",
+      "a": "card",
+      "b": "none",
+      "comparisons": 10,
+      "a_wins": 7,
+      "b_wins": 0,
+      "ties": 3,
+      "opposite": 1,
+      "first_picks": 8,
+      "answers": 18
+    },
+    {
+      "question": "consistency",
+      "a": "image",
+      "b": "card",
+      "comparisons": 10,
+      "a_wins": 7,
+      "b_wins": 0,
+      "ties": 3,
+      "opposite": 3,
+      "first_picks": 7,
+      "answers": 20
+    },
+    {
+      "question": "consistency",
+      "a": "image",
+      "b": "none",
+      "comparisons": 10,
+      "a_wins": 8,
+      "b_wins": 1,
+      "ties": 1,
+      "opposite": 1,
+      "first_picks": 9,
+      "answers": 20
+    },
+    {
+      "question": "fidelity",
+      "a": "card",
+      "b": "none",
+      "comparisons": 12,
+      "a_wins": 7,
+      "b_wins": 1,
+      "ties": 4,
+      "opposite": 3,
+      "first_picks": 14,
+      "answers": 23
+    },
+    {
+      "question": "fidelity",
+      "a": "image",
+      "b": "card",
+      "comparisons": 12,
+      "a_wins": 9,
+      "b_wins": 0,
+      "ties": 3,
+      "opposite": 3,
+      "first_picks": 15,
+      "answers": 24
+    },
+    {
+      "question": "fidelity",
+      "a": "image",
+      "b": "none",
+      "comparisons": 12,
+      "a_wins": 10,
+      "b_wins": 0,
+      "ties": 2,
+      "opposite": 2,
+      "first_picks": 14,
+      "answers": 24
+    }
+  ],
+  "cost_usd": 2.217279
+}

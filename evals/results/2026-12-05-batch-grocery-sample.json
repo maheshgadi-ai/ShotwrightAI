@@ -1,0 +1,48 @@
+{
+  "20261204-142941-grocery-sample": {
+    "run_id": "20261204-142941-grocery-sample",
+    "profile": "budget",
+    "generator": "openai:gpt-image-2.6-flare (medium)",
+    "inspector": "anthropic:claude-sonnet-5-5",
+    "rows": 12,
+    "statuses": {
+      "approved": 12
+    },
+    "first_try_passed": 0,
+    "first_try_reframed": 0,
+    "first_round_attempts": [
+      2,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "pipeline_skips": 6,
+    "recovered": 6,
+    "skip_reasons": {
+      "fill": 5,
+      "items_present": 1,
+      "margin": 3
+    },
+    "failed_checks": {
+      "margin": 11,
+      "fill": 19,
+      "items_present": 3
+    },
+    "spent_usd": 1.983854,
+    "active_seconds": 79.67237800000001,
+    "passed_shown": 11,
+    "rejected_by_person": 0,
+    "overrides": 1,
+    "approved_with_suspects": 0,
+    "suspects_on_approved": 0,
+    "text_rulings": 0
+  }
+}

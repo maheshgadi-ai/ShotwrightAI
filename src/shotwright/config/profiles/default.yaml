@@ -1,0 +1,27 @@
+# Routing profile "default": stronger models for the vision roles.
+# Maps ShotwrightAI's vision roles to chat models from mg-agentkit's catalog.
+# The generator role uses an image model; see generator.yaml.
+#
+# Rules (enforced by tests and at startup):
+#   - inspector runs on a different provider than the generator (OpenAI images);
+#   - judge uses a different model from the inspector.
+
+default:
+  provider: anthropic
+  model: claude-sonnet-5-5
+  max_tokens: 4000
+
+roles:
+  style_analyst:            # once per reference image, cached by image hash
+    provider: anthropic
+    model: claude-opus-5-5
+    reasoning_effort: medium
+  inspector:                # every generated image, after the code checks pass
+    provider: anthropic
+    model: claude-opus-5-5
+    reasoning_effort: medium
+    max_tokens: 6000        # room for adaptive thinking before the verdict
+  judge:                    # evals only
+    provider: openai
+    model: gpt-6.2-sol
+    reasoning_effort: medium

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local secrets (the template .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# Run outputs, run state, and scratch eval outputs
+/outputs/
+/runs/
+/evals/scratch/
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/

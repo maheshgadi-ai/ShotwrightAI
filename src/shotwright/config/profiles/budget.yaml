@@ -1,0 +1,31 @@
+# Routing profile "budget" (the default profile in the CLI and the app).
+# Maps ShotwrightAI's vision roles to chat models from mg-agentkit's catalog.
+# The generator role uses an image model; see generator.yaml.
+#
+# Rules (enforced by tests and at startup):
+#   - inspector runs on a different provider than the generator (OpenAI images);
+#   - judge uses a different model from the inspector.
+
+default:
+  provider: anthropic
+  model: claude-haiku-5-5
+  max_tokens: 4000
+
+roles:
+  style_analyst:            # once per reference image, cached by image hash
+    provider: anthropic
+    model: claude-sonnet-5-5
+    reasoning_effort: low
+  # Every generated image, after the code checks pass. Sonnet rather than Haiku even on
+  # the budget profile: an inspection costs a small fraction of the image it inspects,
+  # while a missed defect reaches the reviewer and a false failure pays for a needless
+  # regeneration.
+  inspector:
+    provider: anthropic
+    model: claude-sonnet-5-5
+    reasoning_effort: medium
+    max_tokens: 6000        # room for adaptive thinking before the verdict
+  judge:                    # evals only
+    provider: openai
+    model: gpt-6.1-terra
+    reasoning_effort: low

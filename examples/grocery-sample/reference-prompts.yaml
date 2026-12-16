@@ -1,0 +1,19 @@
+# Prompts for the example's two reference photos. They show the house style (light, angle,
+# shadow, colour) with subjects that appear in none of the example rows, so a run can only
+# borrow their style, never their objects. Made with make_references.py.
+quality: high
+size: 1024x1024
+references:
+  reference-products.jpg: >-
+    Two ripe green pears, one standing and one lying on its side, on a pure white seamless
+    background. Professional product photograph: soft diffused studio light from the upper
+    left, a gentle soft shadow beneath and slightly to the right, camera about 30 degrees
+    above the table, neutral white balance, vivid natural colour. The pears fill about 65%
+    of the frame, centred, with clear space on every side. No text, no labels, no props.
+  reference-categories.jpg: >-
+    A small, tightly grouped arrangement of two lemons, a halved avocado, a handful of
+    walnuts and a sprig of fresh mint on a pure white seamless background. Professional
+    food photograph: soft diffused studio light from the upper left, a gentle soft shadow
+    beneath, camera about 30 degrees above the table, neutral white balance, vivid natural
+    colour. The group fills about 70% of the frame, centred, with clear space on every side.
+    No text, no labels, no plates, no props.

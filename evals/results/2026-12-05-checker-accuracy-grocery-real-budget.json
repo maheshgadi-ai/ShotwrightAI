@@ -1,0 +1,18 @@
+{
+  "1024": {
+    "inspected": 68,
+    "should_fail_caught": 32,
+    "should_fail": 36,
+    "untouched_failed": 0,
+    "untouched": 4,
+    "cost_usd": 0.9859159999999998
+  },
+  "768": {
+    "inspected": 68,
+    "should_fail_caught": 31,
+    "should_fail": 36,
+    "untouched_failed": 0,
+    "untouched": 4,
+    "cost_usd": 0.9144960000000001
+  }
+}

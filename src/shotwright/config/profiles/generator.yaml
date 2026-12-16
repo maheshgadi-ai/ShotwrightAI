@@ -1,0 +1,47 @@
+# The generator role, per profile, and the assumptions behind pre-run cost estimates.
+# Models come from mg-agentkit's image model file (agentkit.config.IMAGE_CONFIG_PATH);
+# unknown or deprecated models are refused at load. IMAGE_MODEL overrides the model.
+#
+# Checked 2026-12-04 against developers.openai.com/api/docs: models, models/gpt-image-2.6-*,
+# pricing, deprecations, guides/image-generation.
+#   - gpt-image-2.6-flare ("fast image generation") and gpt-image-2.6-sunburst ("detailed
+#     compositions and image editing") are current; both support /v1/images/edits with
+#     reference images, 1024x1024, and quality low..max. Same token prices.
+#   - "Complex prompts may take up to 2 minutes", hence timeout_seconds.
+#   - quality: low | medium | high. (xhigh and max exist, but no output token counts are
+#     published for them, so their cost can't be estimated; they are not offered.)
+
+profiles:
+  budget:
+    provider: openai
+    model: gpt-image-2.6-flare
+    quality: medium
+    timeout_seconds: 180
+  default:
+    provider: openai
+    model: gpt-image-2.6-sunburst
+    quality: high
+    timeout_seconds: 240
+
+# Cost assumptions. OpenAI publishes token prices but no per-image token counts for the
+# 2.5/2.6 models. The output counts below are derived from the per-image prices published
+# for gpt-image-2 at the same $30 / 1M output-token price (1024x1024: low $0.006, medium
+# $0.053, high $0.211). Reference-image input tokens for edits are not published; 4,800
+# assumes high-fidelity input, as for earlier GPT Image models (65 + 4 x 129 + 4,160).
+# Real usage is recorded per image, so these are replaced by measured values after a run.
+estimates:
+  output_tokens_1024: {low: 200, medium: 1770, high: 7040}
+  reference_input_tokens: 4800
+  prompt_text_tokens: 300          # prompt + style instruction
+  first_try_failure_rate: 0.35     # share of attempts failing a check (until measured)
+  code_pass_rate: 0.8              # share of attempts that reach the inspector
+  inspector_failure_rate: 0.15     # share of inspections that fail (until measured)
+  inspector_text_tokens: 1800      # system prompt, image prompt, style card
+  inspector_output_tokens: 2500    # verdict plus adaptive thinking (billed as output)
+  analyst_text_tokens: 1200
+  analyst_output_tokens: 2000
+  # The judge (evaluations only) runs on OpenAI: a 1024px image at high detail is 765
+  # tokens (85 + 4 tiles x 170); 800 allows for the reference photo's other sizes.
+  judge_image_tokens: 800
+  judge_text_tokens: 900             # system prompt and question
+  judge_output_tokens: 600           # reasoning (low effort) and the verdict

@@ -1,0 +1,26 @@
+# Example job: twelve grocery photos in two folders, each styled after its own reference.
+name: grocery-sample
+csv: image-prompts.csv
+
+# One reference photo per output folder; it supplies lighting, angle, shadow and colour only.
+references:
+  products: reference-products.jpg
+  categories: reference-categories.jpg
+
+image:
+  size: 1024x1024
+
+output:
+  format: auto        # each file in the format its extension names
+  quality: 90
+  whiten_background: true   # exported files get a pure white (255) background
+
+generation:
+  concurrency: 3
+  max_regenerations: 2
+  max_cost_usd: 5.00
+
+# reframe: omitted, so an intact image that is only framed too tightly is shrunk to 70%
+# instead of regenerated.
+
+# style_instruction: omitted, so the built-in instruction is used.
