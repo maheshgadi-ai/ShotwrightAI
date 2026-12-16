@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import shutil
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -130,3 +132,54 @@ def test_batch_reports_a_finished_run(make_job, tmp_path) -> None:
     assert result.exit_code == 0, result.output
     assert "| First-try pass rate | 100% (0 after reframing) |" in result.output
     assert len(list(results.glob("*-batch.md"))) == 1
+
+
+def test_no_generated_report_contains_an_absolute_home_path(
+    make_job, tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("HOME", str(tmp_path))  # the job, runs and sets all live under "home"
+    example = Path("examples/grocery-sample")  # `eval inspector` prices against this job
+    shutil.copytree(ROOT / example, tmp_path / example)
+    results = tmp_path / "results"
+    to_results = ["--results-dir", str(results)]
+
+    def invoke(*args: str) -> None:
+        result = runner.invoke(app, ["eval", *args])
+        assert result.exit_code == 0, result.output
+
+    def assert_clean(reports: int) -> None:
+        files = list(results.iterdir())
+        assert len(files) == 2 * reports  # Markdown and JSON
+        for file in files:
+            assert str(tmp_path) not in file.read_text(), file.name
+            file.unlink()
+
+    job = load_job(make_job(CSV, references={"products": "ref.png"}))
+    parsed, _ = read_prompt_csv(job.csv, job.columns)
+    store = create_run(
+        job, parsed, select_rows(parsed.rows), output_root=tmp_path / "runs",
+        profile="budget", settings=Settings(_env_file=None),
+    )  # fmt: skip
+    BatchRunner(store, stub_components(StubGenerator(), StubInspector()),
+                cache_dir=tmp_path / "cards").run()  # fmt: skip
+
+    invoke("batch", str(store.run_dir), *to_results)
+    assert_clean(reports=1)
+    set_dir = str(tmp_path / "set")
+    invoke("defects", set_dir, "--run", str(store.run_dir), "--rows", "1")
+    invoke("checks", set_dir, *to_results)
+    assert_clean(reports=1)
+    invoke("inspector", set_dir, "--yes", "--runs-root", str(tmp_path / "none"), *to_results)
+    assert_clean(reports=1)
+    assert reference(make_job, tmp_path, "--yes").exit_code == 0
+    assert_clean(reports=1)
+
+    # An evaluation started by an older version saved the absolute path in eval.json.
+    meta_path = tmp_path / "cmp" / "eval.json"
+    meta = json.loads(meta_path.read_text())
+    meta_path.write_text(json.dumps({**meta, "job": str(tmp_path / "job" / "job.yaml")}))
+    invoke("reference-report", str(tmp_path / "cmp"), *to_results)
+    assert_clean(reports=1)
+    resumed = reference(make_job, tmp_path, "--yes")
+    assert resumed.exit_code == 0, resumed.output
+    assert_clean(reports=1)

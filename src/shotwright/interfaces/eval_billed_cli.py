@@ -79,6 +79,13 @@ def _confirm(estimate: EvalEstimate, max_cost: float | None, yes: bool) -> float
     return cap
 
 
+def _read_meta(path: Path) -> dict:
+    """A saved `eval.json`. The job is recorded by file name, since reports are shared;
+    older files hold its absolute path."""
+    meta = json.loads(path.read_text(encoding="utf-8"))
+    return {**meta, "job": Path(meta["job"]).name}
+
+
 def _arms(text: str) -> list[Arm]:
     arms = [a.strip() for a in text.split(",") if a.strip()]
     unknown = [a for a in arms if a not in ARMS]
@@ -211,7 +218,7 @@ def reference(
     if own := [r.no for r in selected if r.reference]:
         raise fail(f"the reference comparison uses one reference per folder; leave out rows {own}")
     meta = {
-        "job": str(job_file.resolve()),
+        "job": job_file.name,
         "job_name": job.name,
         "rows": nos,
         "arms": chosen,
@@ -219,7 +226,7 @@ def reference(
         "profile": profile,
     }
     meta_path = out / META_FILE
-    if meta_path.is_file() and json.loads(meta_path.read_text()) != meta:
+    if meta_path.is_file() and _read_meta(meta_path) != meta:
         raise fail(f"{out} holds an evaluation with other settings; use a new --out")
     settings = get_settings()
     todo = pending_arms(out, plan_arms(selected, chosen, repeats))
@@ -266,7 +273,7 @@ def reference(
 
 
 def reference_report_cmd(out: Path, results_dir: Path) -> None:
-    meta = json.loads((out / META_FILE).read_text(encoding="utf-8"))
+    meta = _read_meta(out / META_FILE)
     records = list(latest_arms(out).values())
     write_leak_template(out, records)
     judged = summarize(judge_journal(out).load())
