@@ -7,6 +7,10 @@
 **AI agents that turn a spreadsheet of prompts into a consistent, checked, correctly named
 catalog of product photos.**
 
+![A reference photo of two pears on the left, and twelve grocery product photos in the same style on the right](docs/images/gallery.jpg)
+
+*One reference photo (left) and the twelve approved images from the example grocery batch (right).*
+
 ## The problem
 
 Image models can make a good product photo. They struggle to make three hundred that belong
@@ -462,6 +466,12 @@ shotwright eval plan                                                     # estim
 shotwright eval inspector sets/real                                      # billed, asks first
 shotwright eval reference examples/grocery-sample/job.yaml --out scratch/ref   # billed
 ```
+
+### In production
+
+ShotwrightAI was used to build a 250+ photo catalog for a grocery app, including 131 additional
+photos produced in one session for about $32. Each passed the code checks and the inspector, and
+every one was reviewed by a person.
 
 ### Limitations
 
