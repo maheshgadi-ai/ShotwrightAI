@@ -470,8 +470,8 @@ shotwright eval reference examples/grocery-sample/job.yaml --out scratch/ref   #
 ### In production
 
 ShotwrightAI was used to build a 250+ photo catalog for a grocery app, including 131 additional
-photos produced in one session for about $32. Each passed the code checks and the inspector, and
-every one was reviewed by a person.
+photos in one session for about $17 (about $0.13 each, as logged by the runs). Each passed the
+code checks and the inspector, and every one was reviewed by a person.
 
 ### Limitations
 
