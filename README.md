@@ -439,6 +439,10 @@ and every untouched image, offline and free:
 | `text` (fails and suspects for the inspector) | 100% / 92% | 100% / 100% |
 | `exposure` | 100% / 100% | 100% / 88% |
 
+The OCR figures were measured on arm64 (Apple silicon); on x86_64, ONNX Runtime reads some
+borderline print with lower confidence, so a few hard fails become suspects that the inspector
+rules on.
+
 No untouched image failed any check. Text printed along a curve or as a short code at an item's
 edge is the hardest for OCR: those it misses outright, or only flags as a suspect, are the
 inspector's to catch.
