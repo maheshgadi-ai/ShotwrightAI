@@ -63,10 +63,28 @@ def test_subtle_text_is_labelled_for_the_inspector() -> None:
         assert spec.expected == {"text"} and spec.inspector and spec.code_may_miss
 
 
-@pytest.mark.parametrize("seed", [0, 2, 4])
+# Print that OCR misses at full frame and reads at 0.99+ when zoomed, on arm64 and x86_64.
+@pytest.mark.parametrize("seed", [2, 4, 10, 14])
 def test_zoomed_ocr_pass_finds_small_print(seed: int) -> None:
     assert "text" in _failed(seed, "text_small")
     assert "text" not in _failed(seed, "text_small", zoom=0)
+
+
+def test_zoomed_ocr_pass_flags_borderline_small_print() -> None:
+    # The same pixels read as a strong hit on arm64 and a weak one on x86_64 (ONNX Runtime
+    # kernels differ), so only "flagged at all" holds everywhere: a fail or a suspect.
+    good = render_good(0)
+    buf = io.BytesIO()
+    plant(good.image, "text_small", seed=0).save(buf, "PNG")
+
+    def text_check(zoom: int):
+        settings = CheckSettings(ocr_zoom_side=zoom)
+        results = run_checks(buf.getvalue(), prompt=good.prompt, size=1024, settings=settings)
+        return next(r for r in results if r.name == "text")
+
+    zoomed, unzoomed = text_check(1280), text_check(0)
+    assert not zoomed.passed or zoomed.suspects
+    assert unzoomed.passed and not unzoomed.suspects
 
 
 def test_every_code_check_has_a_defect_that_proves_it() -> None:
